@@ -1,0 +1,113 @@
+[tools]
+age = "latest"
+antigravity-cli = "latest"
+aws-cli = { version = "latest", symlink_bins = "true" }
+claude = "latest"
+cloudflared = "latest"
+codex = "latest"
+eza = "latest"
+fd = "latest"
+ffmpeg = "latest"
+fnox = "latest"
+fzf = "latest"
+gh = "latest"
+go = "latest"
+herdr = "latest"
+jq = "latest"
+lazygit = "latest"
+"llama.cpp" = { version = "latest", version_prefix = "b" }
+make = "latest"
+marp-cli = "latest"
+neovim = "latest"
+node = "latest"
+pandoc = "latest"
+pi = "latest"
+playwright = "latest"
+pnpm = "latest"
+ripgrep = "latest"
+rust = "stable"
+starship = "latest"
+swift = "latest"
+tmux = "latest"
+typst = "latest"
+uv = "latest"
+wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }
+yazi = "latest"
+yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
+zig = "latest"
+zoxide = "latest"
+
+[shell_alias]
+miseup="mise self-update -y"
+vi="nvim"
+llama-is="llama-server --fim-qwen-1.5b-default --port 8080 --host 0.0.0.0"
+ll="eza -la"
+tree='eza --tree --level=3 --git-ignore --icons'
+
+[tasks.claude-orca]
+description = "Launch Claude Code with OrcaRouter"
+dir = "{{ cwd }}"
+raw = true
+shell = "bash -c"
+
+run = '''
+fnox exec --only ORCA_KEY -- bash -c '
+    unset ANTHROPIC_API_KEY
+    export ANTHROPIC_AUTH_TOKEN="$ORCA_KEY"
+    exec claude
+'
+'''
+
+[tasks.claude-orca.env]
+ANTHROPIC_BASE_URL = "https://api.orcarouter.ai"
+ANTHROPIC_MODEL = "deepseek/deepseek-v4.1-flash-1214-free"
+CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+
+
+[tasks.claude-inferaft]
+description = "Launch Claude Code with Inferaft"
+dir = "{{ cwd }}"
+raw = true
+shell = "bash -c"
+
+run = '''
+fnox exec --only INFERAFT_API_KEY -- bash -c '
+    unset ANTHROPIC_AUTH_TOKEN
+    export ANTHROPIC_API_KEY="$INFERAFT_API_KEY"
+    exec claude
+'
+'''
+
+[tasks.claude-inferaft.env]
+ANTHROPIC_BASE_URL = "https://inferaft.com"
+ANTHROPIC_MODEL = "custom/deepseek-v4.1-flash"
+ANTHROPIC_DEFAULT_OPUS_MODEL = "custom/deepseek-v4.1-flash"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "custom/deepseek-v4.1-flash"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "custom/deepseek-v4.1-flash"
+ANTHROPIC_SMALL_FAST_MODEL = "custom/deepseek-v4.1-flash"
+CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
+
+[tasks.claude-munito]
+description = "Launch Claude Code with Munito AI"
+dir = "{{ cwd }}"
+raw = true
+shell = "bash -c"
+run = '''
+fnox exec --only MUNITO_API_KEY -- bash -c '
+  unset ANTHROPIC_API_KEY
+  export ANTHROPIC_AUTH_TOKEN="$MUNITO_API_KEY"
+
+  export ANTHROPIC_DEFAULT_OPUS_MODEL="$ANTHROPIC_MODEL"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL="$ANTHROPIC_MODEL"
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL="$ANTHROPIC_MODEL"
+
+  exec claude
+'
+'''
+
+[tasks.claude-munito.env]
+ANTHROPIC_BASE_URL = "https://api.munito.ai/inference"
+ANTHROPIC_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214"
+CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"

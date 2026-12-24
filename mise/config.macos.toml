@@ -1,0 +1,10 @@
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+"brew-cask:ghostty" = "latest"
+"brew-cask:orbstack" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:rex-app" = "latest"

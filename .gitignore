@@ -1,0 +1,161 @@
+# ==============================
+# OS generated files
+# ==============================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+
+# ==============================
+# Editor / IDE
+# ==============================
+
+.vscode/
+.idea/
+
+*.swp
+*.swo
+*~
+*.tmp
+
+
+# ==============================
+# Logs / cache
+# ==============================
+
+*.log
+*.sock
+*.pid
+.cache/
+tmp/
+temp/
+
+
+# ==============================
+# Neovim
+# ==============================
+
+# Local/state data should not be stored in dotfiles
+.nvim/
+.nvimlog
+
+# Optional local settings
+**/lua/local.lua
+**/lua/local/
+/nvim/lua/backup/
+
+
+# ==============================
+# Shell
+# ==============================
+
+.zsh_history
+.bash_history
+
+.zcompdump*
+.zsh_sessions/
+
+
+# ==============================
+# Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.crt
+
+credentials
+credentials.*
+secrets
+secrets.*
+
+
+# ==============================
+# mise
+# ==============================
+
+# Keep mise.toml / .mise.toml
+# Ignore local-only config
+mise.local.toml
+.mise.local.toml
+
+
+# ==============================
+# Local machine specific config
+# ==============================
+
+*.local
+*.local.*
+local/
+private/
+
+
+# ==============================
+# Build / generated files
+# ==============================
+
+dist/
+build/
+target/
+node_modules/
+
+__pycache__/
+*.pyc
+
+
+
+# ==============================
+# fnox / age
+# ==============================
+
+/age/
+/fnox/
+
+fnox.toml
+.fnox.toml
+
+
+# ==============================
+# GitHub CLI
+# ==============================
+
+/gh/hosts.yml
+/gh/hosts.yaml
+/gh/hosts.yml.*
+/gh/hosts.yaml.*
+
+
+# ==============================
+# Herdr
+# ==============================
+
+/herdr/session.json
+/herdr/release-notes.json
+/herdr/.plugins.lock
+
+
+# ==============================
+# Application generated files
+# ==============================
+
+/browser-harness/
+/raycast/
+
+
+# ==============================
+# Git backups
+# ==============================
+
+/.git.bak*
+/.git-backup*
+/.git.old*

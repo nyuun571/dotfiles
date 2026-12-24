@@ -1,0 +1,5 @@
+rex.bind("alt+cmd+h", "pane.focus", { direction = "left" })
+rex.bind("alt+cmd+j", "pane.focus", { direction = "down" })
+rex.bind("alt+cmd+k", "pane.focus", { direction = "up" })
+rex.bind("alt+cmd+l", "pane.focus", { direction = "right" })
+rex.bind("alt+cmd+enter", "pane.zoom")
