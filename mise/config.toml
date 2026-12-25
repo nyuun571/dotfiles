@@ -1,3 +1,6 @@
+[settings]
+experimental = true
+
 [tools]
 age = "latest"
 antigravity-cli = "latest"
@@ -36,6 +39,15 @@ yazi = "latest"
 yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 zig = "latest"
 zoxide = "latest"
+
+[settings.skills]
+global_dirs = [".agents/skills"]
+auto_sync = true
+
+[skills.pstack]
+source = "github:backnotprop/pstack"
+path = "skills/*"
+ref = "main"
 
 [shell_alias]
 miseup="mise self-update -y"
