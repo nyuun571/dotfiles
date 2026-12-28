@@ -54,7 +54,10 @@ miseup="mise self-update -y"
 vi="nvim"
 llama-is="llama-server --fim-qwen-1.5b-default --port 8080 --host 0.0.0.0"
 ll="eza -la"
-tree='eza --tree --level=3 --git-ignore --icons'
+tree  = "eza --tree --level=3 --git-ignore --icons=auto"
+treea = "eza --tree --level=3 --icons=auto"
+treep = "eza --tree --level=3 --git-ignore --icons=never --color=never"
+treeap = "eza --tree --level=3 --icons=never --color=never"
 
 [tasks.claude-orca]
 description = "Launch Claude Code with OrcaRouter"
@@ -121,5 +124,24 @@ fnox exec --only MUNITO_API_KEY -- bash -c '
 [tasks.claude-munito.env]
 ANTHROPIC_BASE_URL = "https://api.munito.ai/inference"
 ANTHROPIC_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214"
+CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
+
+[tasks.claude-lolipop]
+description = "Launch Claude Code with Lolipop AI Gateway"
+dir = "{{ cwd }}"
+raw = true
+shell = "bash -c"
+
+run = '''
+fnox exec --only AI_GATEWAY_API_KEY -- bash -c '
+    unset ANTHROPIC_AUTH_TOKEN
+    export ANTHROPIC_API_KEY="$AI_GATEWAY_API_KEY"
+    exec claude "$@"
+'
+'''
+
+[tasks.claude-lolipop.env]
+ANTHROPIC_BASE_URL = "https://ai-gateway.lolipop.jp"
 CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1"
